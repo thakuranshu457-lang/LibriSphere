@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LibriSphere — Library Management System" />
+  <title>LibriSphere — Library Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== AUTH SCREEN ===== -->
+  <div id="auth-screen" class="screen active" role="main" aria-label="Login">
+    <div class="auth-bg">
+      <div class="orb orb-blue"  aria-hidden="true"></div>
+      <div class="orb orb-coral" aria-hidden="true"></div>
+      <div class="orb orb-mint"  aria-hidden="true"></div>
+      <div class="orb orb-peach" aria-hidden="true"></div>
+    </div>
+
+    <div class="auth-container">
+      <div class="auth-brand">
+        <div class="auth-logo">
+          <svg width="26" height="26" viewBox="0 0 40 40" fill="none">
+            <rect x="6" y="4" width="22" height="32" rx="2" fill="#6366f1" opacity="0.2"/>
+            <rect x="6" y="4" width="22" height="32" rx="2" stroke="#6366f1" stroke-width="2"/>
+            <rect x="10" y="4" width="4" height="32" fill="#6366f1" opacity="0.35"/>
+            <line x1="13" y1="12" x2="22" y2="12" stroke="#6366f1" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="13" y1="17" x2="22" y2="17" stroke="#6366f1" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="13" y1="22" x2="19" y2="22" stroke="#6366f1" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="31" cy="31" r="7" fill="white" stroke="#6366f1" stroke-width="2"/>
+            <line x1="28" y1="31" x2="34" y2="31" stroke="#6366f1" stroke-width="2" stroke-linecap="round"/>
+            <line x1="31" y1="28" x2="31" y2="34" stroke="#6366f1" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span>LibriSphere</span>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" role="tab" aria-selected="true" aria-controls="login-panel" id="login-tab" data-tab="login">Sign In</button>
+          <button class="auth-tab" role="tab" aria-selected="false" aria-controls="register-panel" id="register-tab" data-tab="register">Register</button>
+        </div>
+
+        <!-- Login Panel -->
+        <div id="login-panel" role="tabpanel" aria-labelledby="login-tab" class="auth-panel active">
+          <h1 class="auth-title">Welcome back 👋</h1>
+          <p class="auth-sub">Sign in to your library account</p>
+          <div id="login-error" class="auth-error" role="alert" aria-live="polite" hidden></div>
+          <div class="field-group">
+            <label class="field-label" for="login-id">User ID</label>
+            <input class="field-input" type="text" id="login-id" autocomplete="username" placeholder="Enter your user ID" required aria-required="true" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="login-pw">Password</label>
+            <div class="pw-wrap">
+              <input class="field-input" type="password" id="login-pw" autocomplete="current-password" placeholder="Enter your password" required aria-required="true" />
+              <button class="pw-toggle" type="button" aria-label="Show password" data-target="login-pw">
+                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="field-hint">
+            <span>🔑 Admin: <code>admin</code> / <code>ansuman</code></span>
+            <span>👤 Member: <code>user1</code> / <code>pass123</code></span>
+          </div>
+          <button class="btn btn-primary btn-full" id="login-btn">Sign In</button>
+        </div>
+
+        <!-- Register Panel -->
+        <div id="register-panel" role="tabpanel" aria-labelledby="register-tab" class="auth-panel" hidden>
+          <h1 class="auth-title">Create account ✨</h1>
+          <p class="auth-sub">Join the library as a member</p>
+          <div id="reg-error" class="auth-error" role="alert" aria-live="polite" hidden></div>
+          <div id="reg-success" class="auth-success" role="alert" aria-live="polite" hidden></div>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="reg-name">Full Name</label>
+              <input class="field-input" type="text" id="reg-name" autocomplete="name" placeholder="Jane Doe" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="reg-id">User ID</label>
+              <input class="field-input" type="text" id="reg-id" autocomplete="username" placeholder="jdoe42" required />
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="reg-email">Email</label>
+            <input class="field-input" type="email" id="reg-email" autocomplete="email" placeholder="jane@example.com" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="reg-pw">Password</label>
+            <div class="pw-wrap">
+              <input class="field-input" type="password" id="reg-pw" autocomplete="new-password" placeholder="Min 6 characters" required />
+              <button class="pw-toggle" type="button" aria-label="Show password" data-target="reg-pw">
+                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-full" id="register-btn">Create Account</button>
+        </div>
+      </div>
+
+      <p class="auth-footer">LibriSphere · By Ansuman Thakur</p>
+    </div>
+  </div>
+
+  <!-- ===== APP SHELL ===== -->
+  <div id="app-screen" class="screen" aria-label="Library Management App" hidden>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" role="navigation" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">
+          <svg width="20" height="20" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="6" y="4" width="22" height="32" rx="2" fill="#6366f1" opacity="0.2"/>
+            <rect x="6" y="4" width="22" height="32" rx="2" stroke="#6366f1" stroke-width="2"/>
+            <rect x="10" y="4" width="4" height="32" fill="#6366f1" opacity="0.35"/>
+            <line x1="13" y1="12" x2="22" y2="12" stroke="#6366f1" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="13" y1="17" x2="22" y2="17" stroke="#6366f1" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="13" y1="22" x2="19" y2="22" stroke="#6366f1" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="brand-name">LibriSphere</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="books" aria-current="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Books</span>
+        </button>
+        <button class="nav-item" data-view="borrow" aria-current="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Borrowings</span>
+        </button>
+        <button class="nav-item admin-only" data-view="members" aria-current="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Members</span>
+        </button>
+        <button class="nav-item admin-only" data-view="reports" aria-current="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Reports</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip" id="sidebar-user">
+          <div class="user-avatar" id="sidebar-avatar" aria-hidden="true">?</div>
+          <div class="user-info">
+            <div class="user-name" id="sidebar-name">—</div>
+            <div class="user-role" id="sidebar-role">—</div>
+          </div>
+        </div>
+        <button class="logout-btn btn-icon" id="logout-btn" aria-label="Sign out" title="Sign out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Header -->
+    <header class="mobile-header" aria-label="Mobile navigation">
+      <button class="btn-icon" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <span class="mobile-brand">LibriSphere</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+
+      <!-- ── DASHBOARD ── -->
+      <section id="view-dashboard" class="view active" aria-labelledby="dash-greeting">
+        <div class="view-header">
+          <div>
+            <h2 id="dash-greeting" class="view-title">Good morning!</h2>
+            <p class="view-sub">Here's what's happening in your library today.</p>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card" style="--c:#6366f1;--c-bg:#eef2ff">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <div class="stat-value" id="stat-books">0</div>
+            <div class="stat-label">Total Books</div>
+          </div>
+          <div class="stat-card" style="--c:#f97316;--c-bg:#fff7ed">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </div>
+            <div class="stat-value" id="stat-members">0</div>
+            <div class="stat-label">Members</div>
+          </div>
+          <div class="stat-card" style="--c:#14b8a6;--c-bg:#f0fdfa">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <div class="stat-value" id="stat-borrowed">0</div>
+            <div class="stat-label">Borrowed</div>
+          </div>
+          <div class="stat-card" style="--c:#ef4444;--c-bg:#fef2f2">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <div class="stat-value" id="stat-overdue">0</div>
+            <div class="stat-label">Overdue</div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="card">
+            <div class="card-title">📋 Recent Activity</div>
+            <ul class="activity-list" id="activity-list" aria-label="Recent activity"></ul>
+          </div>
+          <div class="card">
+            <div class="card-title">🚨 Overdue Books</div>
+            <ul class="overdue-list" id="overdue-list" aria-label="Overdue books"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── BOOKS ── -->
+      <section id="view-books" class="view" aria-labelledby="books-title" hidden>
+        <div class="view-header">
+          <div>
+            <h2 id="books-title" class="view-title">Books Catalogue</h2>
+            <p class="view-sub">Browse and manage the library collection</p>
+          </div>
+          <button class="btn btn-primary admin-only" id="add-book-btn" aria-label="Add a new book">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Book
+          </button>
+        </div>
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" class="search-input" id="book-search" placeholder="Search title, author or ISBN…" aria-label="Search books" />
+          </div>
+          <select class="filter-select" id="book-genre-filter" aria-label="Filter by genre"><option value="">All Genres</option></select>
+          <select class="filter-select" id="book-status-filter" aria-label="Filter by status">
+            <option value="">All Status</option>
+            <option value="available">Available</option>
+            <option value="borrowed">Borrowed</option>
+          </select>
+        </div>
+        <div class="books-grid" id="books-grid" role="list" aria-label="Book catalogue"></div>
+      </section>
+
+      <!-- ── BORROWINGS ── -->
+      <section id="view-borrow" class="view" aria-labelledby="borrow-title" hidden>
+        <div class="view-header">
+          <div>
+            <h2 id="borrow-title" class="view-title">Borrowings</h2>
+            <p class="view-sub">Track borrowed and returned books</p>
+          </div>
+          <button class="btn btn-primary admin-only" id="new-borrow-btn" aria-label="New borrowing">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New Borrow
+          </button>
+        </div>
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" class="search-input" id="borrow-search" placeholder="Search borrowings…" aria-label="Search borrowings" />
+          </div>
+          <select class="filter-select" id="borrow-status-filter" aria-label="Filter by status">
+            <option value="">All Status</option>
+            <option value="active">Active</option>
+            <option value="returned">Returned</option>
+            <option value="overdue">Overdue</option>
+          </select>
+        </div>
+        <div class="table-wrap" role="region" aria-label="Borrowings table" tabindex="0">
+          <table class="data-table" id="borrow-table">
+            <thead><tr>
+              <th scope="col">Book</th><th scope="col">Member</th>
+              <th scope="col">Borrow Date</th><th scope="col">Due Date</th>
+              <th scope="col">Status</th><th scope="col">Actions</th>
+            </tr></thead>
+            <tbody id="borrow-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ── MEMBERS ── -->
+      <section id="view-members" class="view admin-only" aria-labelledby="members-title" hidden>
+        <div class="view-header">
+          <div>
+            <h2 id="members-title" class="view-title">Members</h2>
+            <p class="view-sub">Manage library members</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" class="search-input" id="member-search" placeholder="Search members…" aria-label="Search members" />
+          </div>
+        </div>
+        <div class="table-wrap" role="region" aria-label="Members table" tabindex="0">
+          <table class="data-table" id="members-table">
+            <thead><tr>
+              <th scope="col">Member</th><th scope="col">User ID</th>
+              <th scope="col">Email</th><th scope="col">Joined</th>
+              <th scope="col">Borrowed</th><th scope="col">Status</th><th scope="col">Actions</th>
+            </tr></thead>
+            <tbody id="members-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ── REPORTS ── -->
+      <section id="view-reports" class="view admin-only" aria-labelledby="reports-title" hidden>
+        <div class="view-header">
+          <div>
+            <h2 id="reports-title" class="view-title">Reports</h2>
+            <p class="view-sub">Library statistics and insights</p>
+          </div>
+          <button class="btn btn-secondary" id="export-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
+        </div>
+        <div class="reports-grid">
+          <div class="card report-card"><h3 class="card-title">📊 Genre Distribution</h3><ul class="genre-chart" id="genre-chart"></ul></div>
+          <div class="card report-card"><h3 class="card-title">🏆 Top Borrowed Books</h3><ol class="top-list" id="top-books"></ol></div>
+          <div class="card report-card"><h3 class="card-title">⭐ Most Active Members</h3><ol class="top-list" id="top-members"></ol></div>
+          <div class="card report-card"><h3 class="card-title">📅 Monthly Borrowings</h3><div class="bar-chart" id="monthly-chart"></div></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===== MODAL ===== -->
+  <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Dialog" hidden>
+    <div class="modal" id="modal-box">
+      <button class="modal-close" id="modal-close" aria-label="Close dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" aria-live="polite" aria-atomic="true" class="toast-container"></div>
+  <div id="sidebar-overlay" class="sidebar-overlay" hidden aria-hidden="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
